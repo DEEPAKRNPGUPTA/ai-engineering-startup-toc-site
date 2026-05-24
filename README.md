@@ -1,6 +1,6 @@
-# AI Engineering Bootcamp TOC Dashboard
+# AI Engineering for Startup and Engineers TOC Dashboard
 
-This is a single-file static website for an AI Engineering Bootcamp proposal for startup engineers.
+This is a single-file static website for an AI Engineering for Startup and Engineers proposal for startup engineers.
 
 ## Contents
 
