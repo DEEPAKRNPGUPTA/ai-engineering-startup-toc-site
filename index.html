@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Engineering Bootcamp TOC | Startup Engineers</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #d9dee8;
+      --dark: #111827;
+      --accent: #2563eb;
+      --accent-soft: #e8f0ff;
+      --green: #0f766e;
+      --green-soft: #e7f6f3;
+      --purple: #6d28d9;
+      --purple-soft: #f1eaff;
+      --orange: #c2410c;
+      --orange-soft: #fff1e8;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
+    }
+
+    aside {
+      background: #0f172a;
+      color: white;
+      padding: 22px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .brand {
+      padding: 14px;
+      margin-bottom: 18px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #1e3a8a, #111827);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .brand h1 {
+      font-size: 21px;
+      line-height: 1.25;
+      margin: 0 0 8px;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    .nav-title {
+      color: #9ca3af;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin: 20px 10px 8px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #e5e7eb;
+      text-align: left;
+      padding: 12px 14px;
+      margin: 4px 0;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    .nav-btn:hover,
+    .nav-btn.active {
+      background: #2563eb;
+      color: white;
+    }
+
+    main {
+      padding: 28px;
+      max-width: 1400px;
+      width: 100%;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #111827, #1e3a8a, #312e81);
+      color: white;
+      padding: 32px;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero h2 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #e5e7eb;
+      max-width: 900px;
+      font-size: 16px;
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .action-btn.light {
+      background: white;
+      color: #1e3a8a;
+    }
+
+    .section {
+      display: none;
+      animation: fade 0.25s ease-in-out;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: var(--dark);
+    }
+
+    .card h4 {
+      margin: 12px 0 8px;
+      color: var(--dark);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 12px;
+      margin: 3px;
+    }
+
+    .badge.green { background: var(--green-soft); color: var(--green); }
+    .badge.purple { background: var(--purple-soft); color: var(--purple); }
+    .badge.orange { background: var(--orange-soft); color: var(--orange); }
+    .badge.red { background: var(--danger-soft); color: var(--danger); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin: 18px 0;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 12px 13px;
+      vertical-align: top;
+    }
+
+    th {
+      background: #111827;
+      color: white;
+      text-align: left;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+    }
+
+    tr:nth-child(even) td {
+      background: #fafafa;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 18px;
+    }
+
+    .tab {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .subpanel {
+      display: none;
+    }
+
+    .subpanel.active {
+      display: block;
+    }
+
+    .milestone {
+      border-left: 6px solid var(--accent);
+      padding-left: 14px;
+      margin: 24px 0 12px;
+    }
+
+    .milestone h3 {
+      margin-bottom: 4px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin: 9px 0;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--dark);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      color: white;
+      border-color: var(--danger);
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    .compare-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .kpi {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 8px 0;
+    }
+
+    .note {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 14px 16px;
+      border-radius: 14px;
+      margin: 16px 0;
+    }
+
+    .footer {
+      margin: 28px 0 8px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .search-box {
+      width: 100%;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      margin: 10px 0 18px;
+    }
+
+    @media (max-width: 900px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: relative;
+        height: auto;
+      }
+
+      .grid.two, .grid.three, .compare-box {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 18px;
+      }
+    }
+
+    @media print {
+      aside, .hero-actions, .toolbar, .tabs, .nav-title, .nav-btn, .search-box {
+        display: none !important;
+      }
+
+      .app {
+        display: block;
+      }
+
+      main {
+        padding: 0;
+      }
+
+      .section {
+        display: block !important;
+        page-break-after: always;
+      }
+
+      .hero {
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      .card, table {
+        box-shadow: none;
+      }
+
+      .print-only {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <h1>AI Engineering TOC</h1>
+        <p>Startup Engineers | GenAI | Code Usage | ML Touch | RAG | Agentic AI</p>
+      </div>
+
+      <div class="nav-title">Main Navigation</div>
+      <button class="nav-btn active" onclick="showSection('overview', this)">Overview</button>
+      <button class="nav-btn" onclick="showSection('fiveDay', this)">Option 1: 5 Full Days</button>
+      <button class="nav-btn" onclick="showSection('fifteenSession', this)">Option 2: 15 × 3 Hrs</button>
+      <button class="nav-btn" onclick="showSection('prereq', this)">Prerequisites</button>
+      <button class="nav-btn" onclick="showSection('tools', this)">Tools ↔ Concepts</button>
+      <button class="nav-btn" onclick="showSection('environment', this)">Environment Setup</button>
+      <button class="nav-btn" onclick="showSection('labs', this)">Hands-on Labs</button>
+      <button class="nav-btn" onclick="showSection('comparison', this)">Comparison & Recommendation</button>
+      <button class="nav-btn" onclick="showSection('proposal', this)">Proposal Summary</button>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <h2>AI Engineering Bootcamp for Startup Engineers</h2>
+        <p>
+          A practical training plan to help startup engineers enter AI through Generative AI,
+          coding productivity, ML fundamentals, RAG architecture, and Agentic AI workflows.
+        </p>
+        <div class="hero-actions">
+          <button class="action-btn light" onclick="showSectionById('fiveDay')">View 5-Day Plan</button>
+          <button class="action-btn" onclick="showSectionById('fifteenSession')">View 15-Session Plan</button>
+          <button class="action-btn" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+      </div>
+
+      <section id="overview" class="section active">
+        <div class="grid two">
+          <div class="card">
+            <h3>Training Objective</h3>
+            <p>
+              Enable engineers to understand AI fundamentals, use AI safely in coding,
+              build GenAI/RAG-powered applications, understand ML thinking, and design
+              practical Agentic AI workflows for real startup use cases.
+            </p>
+            <div>
+              <span class="badge">Generative AI</span>
+              <span class="badge green">Code Usage</span>
+              <span class="badge purple">ML Touch</span>
+              <span class="badge orange">RAG</span>
+              <span class="badge red">Agentic AI</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Best Fit Audience</h3>
+            <div class="check-row"><input type="checkbox"> <span>Software engineers entering AI application development</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Startup developers building product features with AI</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Backend/frontend/full-stack developers using AI tools</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Tech leads planning AI adoption inside product teams</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recommended Program Balance</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Weightage</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Generative AI Fundamentals</td>
+                  <td>20%</td>
+                  <td>Understand LLMs, prompts, hallucination, and responsible usage.</td>
+                </tr>
+                <tr>
+                  <td>AI for Coding and SDLC</td>
+                  <td>25%</td>
+                  <td>Use AI for coding, debugging, testing, review, and documentation.</td>
+                </tr>
+                <tr>
+                  <td>Touch of Machine Learning</td>
+                  <td>15%</td>
+                  <td>Understand data, features, training, prediction, and evaluation.</td>
+                </tr>
+                <tr>
+                  <td>RAG and AI App Architecture</td>
+                  <td>20%</td>
+                  <td>Build grounded AI apps using embeddings, vector search, and retrieval.</td>
+                </tr>
+                <tr>
+                  <td>Agentic AI and Workflow Automation</td>
+                  <td>20%</td>
+                  <td>Design agents with tools, planning, memory, guardrails, and human approval.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="fiveDay" class="section">
+        <div class="card">
+          <h3>Option 1: 5 Full-Day Intensive Bootcamp</h3>
+          <p class="muted">Suggested duration: 5 days × 7 hours = 35 hours.</p>
+          <input class="search-box" placeholder="Search inside 5-day TOC..." onkeyup="filterTable('fiveDayTable', this.value)" />
+          <div class="toolbar">
+            <button class="btn primary" onclick="checkVisible('fiveDay')">Mark Visible Done</button>
+            <button class="btn" onclick="uncheckSection('fiveDay')">Clear Checks</button>
+            <button class="btn" onclick="window.print()">Print</button>
+          </div>
+
+          <div class="table-wrap">
+            <table id="fiveDayTable">
+              <thead>
+                <tr>
+                  <th>Done</th>
+                  <th>Day</th>
+                  <th>Module</th>
+                  <th>Topics</th>
+                  <th>Hands-on / Lab</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>Day 1</td>
+                  <td>AI, GenAI and Prompt Engineering Foundations</td>
+                  <td>AI vs ML vs DL vs GenAI vs Agentic AI; LLM basics; tokens; context window; hallucination; structured prompting.</td>
+                  <td>Prompt testing, prompt templates, startup AI use-case mapping.</td>
+                  <td>Participants understand AI landscape and can write structured prompts.</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>Day 2</td>
+                  <td>AI for Coding and Software Engineering</td>
+                  <td>ChatGPT, Copilot, Cursor, Claude Code style workflows; code generation; debugging; testing; documentation; code review.</td>
+                  <td>Generate service/controller code, debug broken code, create unit tests.</td>
+                  <td>Participants can use AI as coding assistant and review partner.</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>Day 3</td>
+                  <td>Touch of ML for Engineers</td>
+                  <td>Data, features, labels, supervised learning, regression, classification, clustering, evaluation, overfitting.</td>
+                  <td>Build small prediction/classification demo and evaluate result.</td>
+                  <td>Participants understand ML thinking without heavy mathematics.</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>Day 4</td>
+                  <td>RAG, Embeddings and AI Application Architecture</td>
+                  <td>RAG need, embeddings, vector search, chunking, retrieval, AI app architecture, cost, latency, monitoring.</td>
+                  <td>Design document Q&A flow and AI architecture diagram.</td>
+                  <td>Participants can design a grounded AI app architecture.</td>
+                </tr>
+                <tr>
+                  <td><input type="checkbox"></td>
+                  <td>Day 5</td>
+                  <td>Agentic AI and Capstone Workflow</td>
+                  <td>Agent vs chatbot; tools; memory; planning; ReAct; planner-executor; human-in-loop; guardrails; fallback.</td>
+                  <td>Capstone: startup workflow automation using GenAI + RAG + Agentic flow.</td>
+                  <td>Participants present a practical agentic workflow design.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="fifteenSession" class="section">
+        <div class="card">
+          <h3>Option 2: 15 Sessions × 3 Hours</h3>
+          <p class="muted">Suggested duration: 15 sessions × 3 hours = 45 hours. Better for absorption and practice.</p>
+
+          <div class="tabs">
+            <button class="tab active" onclick="showSubpanel('ms1', this)">Milestone 1</button>
+            <button class="tab" onclick="showSubpanel('ms2', this)">Milestone 2</button>
+            <button class="tab" onclick="showSubpanel('ms3', this)">Milestone 3</button>
+            <button class="tab" onclick="showSubpanel('ms4', this)">Milestone 4</button>
+            <button class="tab" onclick="showSubpanel('ms5', this)">Milestone 5</button>
+            <button class="tab" onclick="showSubpanel('allSessions', this)">All Sessions</button>
+          </div>
+
+          <div class="toolbar">
+            <button class="btn primary" onclick="checkVisible('fifteenSession')">Mark Visible Done</button>
+            <button class="btn" onclick="uncheckSection('fifteenSession')">Clear Checks</button>
+            <button class="btn" onclick="window.print()">Print</button>
+          </div>
+
+          <div id="ms1" class="subpanel active">
+            <div class="milestone">
+              <h3>Milestone 1: AI and Generative AI Foundations</h3>
+              <p class="muted">Sessions 1–3</p>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Done</th><th>Session</th><th>Theme</th><th>Topics</th><th>Hands-on</th></tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox"></td><td>1</td><td>AI Landscape</td><td>AI, ML, DL, GenAI, Agentic AI, startup use cases.</td><td>Map product workflows to AI categories.</td></tr>
+                <tr><td><input type="checkbox"></td><td>2</td><td>LLM Fundamentals</td><td>Tokens, context, temperature, hallucination, reasoning limits.</td><td>Test same prompt in multiple styles.</td></tr>
+                <tr><td><input type="checkbox"></td><td>3</td><td>Prompt Engineering</td><td>Role, task, context, constraints, examples, output format, few-shot.</td><td>Create prompt templates for coding and analysis.</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div id="ms2" class="subpanel">
+            <div class="milestone">
+              <h3>Milestone 2: AI for Coding and SDLC</h3>
+              <p class="muted">Sessions 4–6</p>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Done</th><th>Session</th><th>Theme</th><th>Topics</th><th>Hands-on</th></tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox"></td><td>4</td><td>AI Coding Tools</td><td>ChatGPT, Copilot, Cursor, Claude Code, AI IDE workflows.</td><td>Generate and explain code using AI.</td></tr>
+                <tr><td><input type="checkbox"></td><td>5</td><td>AI-Assisted Development</td><td>Refactoring, clean code, reusable components, API scaffolding.</td><td>Refactor sample code using AI.</td></tr>
+                <tr><td><input type="checkbox"></td><td>6</td><td>Testing, Debugging and Documentation</td><td>Unit tests, edge cases, stack traces, logs, documentation.</td><td>Generate tests and debug broken API/function.</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div id="ms3" class="subpanel">
+            <div class="milestone">
+              <h3>Milestone 3: Touch of ML for Engineers</h3>
+              <p class="muted">Sessions 7–9</p>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Done</th><th>Session</th><th>Theme</th><th>Topics</th><th>Hands-on</th></tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox"></td><td>7</td><td>ML Thinking</td><td>Data, features, labels, model, training, prediction.</td><td>Convert 5 business problems into ML problem statements.</td></tr>
+                <tr><td><input type="checkbox"></td><td>8</td><td>Supervised Learning</td><td>Regression, classification, prediction, evaluation basics.</td><td>Build simple regression/classification example.</td></tr>
+                <tr><td><input type="checkbox"></td><td>9</td><td>Unsupervised Learning and Evaluation</td><td>Clustering, similarity, segmentation, accuracy, precision, recall, F1.</td><td>Cluster sample data and evaluate model behavior.</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div id="ms4" class="subpanel">
+            <div class="milestone">
+              <h3>Milestone 4: RAG and AI Application Architecture</h3>
+              <p class="muted">Sessions 10–12</p>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Done</th><th>Session</th><th>Theme</th><th>Topics</th><th>Hands-on</th></tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox"></td><td>10</td><td>Embeddings and Vector Search</td><td>Embeddings, vector representation, semantic search, vector DB.</td><td>Semantic search using sample text.</td></tr>
+                <tr><td><input type="checkbox"></td><td>11</td><td>RAG Pipeline</td><td>Ingestion, chunking, embedding, retrieval, generation, citation.</td><td>Design document Q&A pipeline.</td></tr>
+                <tr><td><input type="checkbox"></td><td>12</td><td>AI Application Architecture</td><td>Frontend, backend, LLM API, vector DB, auth, logging, monitoring.</td><td>Draw architecture for AI product feature.</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div id="ms5" class="subpanel">
+            <div class="milestone">
+              <h3>Milestone 5: Agentic AI and Capstone</h3>
+              <p class="muted">Sessions 13–15</p>
+            </div>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Done</th><th>Session</th><th>Theme</th><th>Topics</th><th>Hands-on</th></tr></thead>
+              <tbody>
+                <tr><td><input type="checkbox"></td><td>13</td><td>Agentic AI Fundamentals</td><td>Agent vs chatbot, goal, memory, tools, planning, action, feedback.</td><td>Convert chatbot into agent workflow.</td></tr>
+                <tr><td><input type="checkbox"></td><td>14</td><td>Tool Calling and Agent Design Patterns</td><td>Function calling, APIs, database tools, ReAct, planner-executor, HITL.</td><td>Design agent with tools and guardrails.</td></tr>
+                <tr><td><input type="checkbox"></td><td>15</td><td>Capstone Project and Presentation</td><td>End-to-end startup AI workflow with GenAI, ML touch, RAG, Agentic AI.</td><td>Final capstone presentation.</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div id="allSessions" class="subpanel">
+            <input class="search-box" placeholder="Search all 15 sessions..." onkeyup="filterTable('allSessionTable', this.value)" />
+            <div class="table-wrap">
+              <table id="allSessionTable">
+                <thead>
+                  <tr><th>Done</th><th>Session</th><th>Milestone</th><th>Theme</th><th>Topics</th><th>Hands-on</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><input type="checkbox"></td><td>1</td><td>AI & GenAI</td><td>AI Landscape</td><td>AI, ML, DL, GenAI, Agentic AI.</td><td>Map startup use cases.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>2</td><td>AI & GenAI</td><td>LLM Fundamentals</td><td>Tokens, context, temperature, hallucination.</td><td>Prompt experiments.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>3</td><td>AI & GenAI</td><td>Prompt Engineering</td><td>Role, task, context, constraints, examples.</td><td>Prompt template library.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>4</td><td>AI Coding</td><td>AI Coding Tools</td><td>Copilot, Cursor, ChatGPT, Claude Code style usage.</td><td>Generate and explain code.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>5</td><td>AI Coding</td><td>AI-Assisted Development</td><td>Refactoring, clean code, components.</td><td>Refactor code.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>6</td><td>AI Coding</td><td>Testing and Debugging</td><td>Unit tests, logs, stack traces, docs.</td><td>Debug and test sample code.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>7</td><td>ML Touch</td><td>ML Thinking</td><td>Data, features, labels, model, training.</td><td>Frame ML problems.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>8</td><td>ML Touch</td><td>Supervised Learning</td><td>Regression and classification.</td><td>Build basic model.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>9</td><td>ML Touch</td><td>Unsupervised + Evaluation</td><td>Clustering, similarity, F1, precision, recall.</td><td>Cluster and evaluate.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>10</td><td>RAG</td><td>Embeddings</td><td>Vectors, semantic search, vector DB.</td><td>Semantic search demo.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>11</td><td>RAG</td><td>RAG Pipeline</td><td>Chunk, embed, retrieve, generate, cite.</td><td>Design document Q&A.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>12</td><td>RAG</td><td>AI App Architecture</td><td>Frontend, backend, LLM API, vector DB, auth.</td><td>Draw AI architecture.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>13</td><td>Agentic AI</td><td>Agentic Fundamentals</td><td>Agent, memory, tools, plan, action.</td><td>Convert chatbot into agent.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>14</td><td>Agentic AI</td><td>Tool Calling</td><td>APIs, DB tools, ReAct, planner-executor, HITL.</td><td>Design tool-based agent.</td></tr>
+                  <tr><td><input type="checkbox"></td><td>15</td><td>Capstone</td><td>Final Workflow</td><td>GenAI + ML + RAG + Agentic flow.</td><td>Final presentation.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="prereq" class="section">
+        <div class="grid two">
+          <div class="card">
+            <h3>Participant Prerequisites</h3>
+            <div class="check-row"><input type="checkbox"> <span>Basic programming knowledge in any language: JavaScript, Python, Java, C#, or similar.</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Basic API understanding: request, response, JSON, HTTP methods.</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Basic Git/GitHub awareness.</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Comfort with command line basics.</span></div>
+            <div class="check-row"><input type="checkbox"> <span>No deep ML mathematics required.</span></div>
+          </div>
+
+          <div class="card">
+            <h3>Trainer Preparation</h3>
+            <div class="check-row"><input type="checkbox"> <span>Prepare one startup-style use case: support assistant, code reviewer, sales/CRM agent, or document Q&A.</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Prepare sample PDFs/documents for RAG demo.</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Prepare small CSV dataset for ML touch demo.</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Prepare AI usage policy and safety checklist template.</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Prepare capstone evaluation rubric.</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recommended Knowledge Before Training</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Area</th><th>Minimum Expected Level</th><th>Trainer Note</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Programming</td><td>Can read and modify simple code.</td><td>Hands-on can be done in Python or JavaScript depending on batch.</td></tr>
+                <tr><td>Web/API</td><td>Knows JSON, API calls, and basic client-server idea.</td><td>Important for tool calling and AI app architecture.</td></tr>
+                <tr><td>Data</td><td>Understands rows, columns, CSV, and basic filtering.</td><td>Enough for ML touch.</td></tr>
+                <tr><td>AI</td><td>No prior AI knowledge required.</td><td>Program starts from conceptual foundation.</td></tr>
+                <tr><td>Math</td><td>No advanced math required.</td><td>Only intuition: pattern, distance, error, prediction, evaluation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="section">
+        <div class="card">
+          <h3>Tools ↔ Concepts Mapping</h3>
+          <p class="muted">Use this table to justify why each tool is included in the training.</p>
+          <input class="search-box" placeholder="Search tools or concepts..." onkeyup="filterTable('toolsTable', this.value)" />
+          <div class="table-wrap">
+            <table id="toolsTable">
+              <thead>
+                <tr>
+                  <th>Tool / Platform</th>
+                  <th>Concept Covered</th>
+                  <th>Use in Training</th>
+                  <th>Mandatory?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>ChatGPT / Claude / Gemini</td><td>Prompting, reasoning, summarization, ideation</td><td>Generic GenAI usage and prompt engineering.</td><td>Yes</td></tr>
+                <tr><td>GitHub Copilot</td><td>AI coding assistance</td><td>Code generation, test generation, code explanation.</td><td>Optional but recommended</td></tr>
+                <tr><td>Cursor / Windsurf-style IDE</td><td>AI-first development workflow</td><td>Codebase-aware editing, refactoring, documentation.</td><td>Optional</td></tr>
+                <tr><td>Python</td><td>ML demo and AI scripting</td><td>Small ML, embeddings, RAG experiments.</td><td>Recommended</td></tr>
+                <tr><td>JavaScript / Node.js</td><td>Web integration and API usage</td><td>Calling AI APIs from product-style apps.</td><td>Optional</td></tr>
+                <tr><td>OpenAI / Azure OpenAI / Similar LLM API</td><td>LLM integration</td><td>Backend-to-LLM calls, prompt templates, structured output.</td><td>Choose one</td></tr>
+                <tr><td>Ollama</td><td>Local LLM concept</td><td>Local model demo, privacy, offline experimentation.</td><td>Optional</td></tr>
+                <tr><td>Vector DB: Chroma / FAISS / Pinecone</td><td>Embeddings and semantic retrieval</td><td>RAG document Q&A.</td><td>Choose one</td></tr>
+                <tr><td>LangChain / LangGraph</td><td>RAG and Agentic orchestration</td><td>Chains, tools, workflows, graph-based agents.</td><td>Optional for 5-day, useful for 15-session</td></tr>
+                <tr><td>Postman / REST Client</td><td>API testing</td><td>Testing AI API and tool endpoints.</td><td>Recommended</td></tr>
+                <tr><td>GitHub</td><td>Version control and collaboration</td><td>Code storage, capstone submission.</td><td>Recommended</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="environment" class="section">
+        <div class="grid two">
+          <div class="card">
+            <h3>Minimum Environment Setup</h3>
+            <div class="check-row"><input type="checkbox"> <span>Chrome / Edge browser</span></div>
+            <div class="check-row"><input type="checkbox"> <span>VS Code or preferred IDE</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Python 3.11+ or Node.js 20+ depending on lab language</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Git installed</span></div>
+            <div class="check-row"><input type="checkbox"> <span>GitHub account</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Access to one LLM tool or API</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Postman / Thunder Client / REST Client</span></div>
+          </div>
+
+          <div class="card">
+            <h3>Optional Advanced Setup</h3>
+            <div class="check-row"><input type="checkbox"> <span>Ollama for local LLM demo</span></div>
+            <div class="check-row"><input type="checkbox"> <span>ChromaDB or FAISS for local vector search</span></div>
+            <div class="check-row"><input type="checkbox"> <span>LangChain or LangGraph for agent/RAG orchestration</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Docker for reproducible labs</span></div>
+            <div class="check-row"><input type="checkbox"> <span>Streamlit / FastAPI / Express for mini AI app demo</span></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Environment Setup Sequence</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Step</th><th>Setup Item</th><th>Purpose</th><th>Validation</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Browser + AI Tool Access</td><td>Prompting and GenAI demo.</td><td>Participant can access ChatGPT/Claude/Gemini or approved tool.</td></tr>
+                <tr><td>2</td><td>IDE Setup</td><td>Code generation and refactoring exercises.</td><td>VS Code / IDE opens sample project.</td></tr>
+                <tr><td>3</td><td>Python or Node.js</td><td>RAG, API, ML and automation demos.</td><td>Version command works in terminal.</td></tr>
+                <tr><td>4</td><td>API Testing Tool</td><td>Test LLM/API/tool-calling endpoints.</td><td>Can send GET/POST request.</td></tr>
+                <tr><td>5</td><td>Vector Search Setup</td><td>RAG and semantic search demo.</td><td>Sample text retrieval works.</td></tr>
+                <tr><td>6</td><td>Optional Local LLM</td><td>Explain local/private AI workflow.</td><td>Ollama/model responds locally.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="labs" class="section">
+        <div class="card">
+          <h3>Hands-on Lab Bank</h3>
+          <p class="muted">These labs can be mapped either to the 5-day format or the 15-session format.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Lab</th><th>Concept</th><th>Task</th><th>Output</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Lab 1</td><td>Prompt Engineering</td><td>Create prompts for summarization, classification, coding, and planning.</td><td>Prompt template library.</td></tr>
+                <tr><td>Lab 2</td><td>AI Coding</td><td>Generate, refactor, test, and document sample code.</td><td>Improved code + tests.</td></tr>
+                <tr><td>Lab 3</td><td>Debugging with AI</td><td>Analyze stack trace and fix broken function/API.</td><td>Bug-fix report.</td></tr>
+                <tr><td>Lab 4</td><td>ML Touch</td><td>Build small regression/classification model from CSV.</td><td>Model output + evaluation.</td></tr>
+                <tr><td>Lab 5</td><td>Embeddings</td><td>Convert text to vectors and perform semantic search.</td><td>Search result explanation.</td></tr>
+                <tr><td>Lab 6</td><td>RAG</td><td>Design or build document Q&A pipeline.</td><td>RAG workflow diagram.</td></tr>
+                <tr><td>Lab 7</td><td>AI App Architecture</td><td>Design AI-enabled product feature architecture.</td><td>Architecture diagram.</td></tr>
+                <tr><td>Lab 8</td><td>Agentic AI</td><td>Create Observe → Reason → Act → Verify workflow.</td><td>Agent workflow blueprint.</td></tr>
+                <tr><td>Lab 9</td><td>Tool Calling</td><td>Design API/database/email/ticket tool actions.</td><td>Tool schema and guardrails.</td></tr>
+                <tr><td>Lab 10</td><td>Capstone</td><td>End-to-end startup AI workflow.</td><td>Final presentation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid three">
+          <div class="card">
+            <h3>Capstone 1</h3>
+            <h4>AI Support Engineer Assistant</h4>
+            <p>Document Q&A + issue summarization + urgency classification + ticket update with human approval.</p>
+          </div>
+          <div class="card">
+            <h3>Capstone 2</h3>
+            <h4>AI Code Review Assistant</h4>
+            <p>Read code diff, detect risks, suggest refactoring, generate tests, create review comments.</p>
+          </div>
+          <div class="card">
+            <h3>Capstone 3</h3>
+            <h4>Startup CRM/Sales Agent</h4>
+            <p>Summarize lead, recommend next step, draft email, update CRM after approval.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="comparison" class="section">
+        <div class="compare-box">
+          <div class="card">
+            <h3>5 Full-Day Format</h3>
+            <div class="kpi">35 Hrs</div>
+            <p><strong>Best when:</strong> client wants quick enablement, bootcamp feel, and concentrated delivery.</p>
+            <p><strong>Risk:</strong> participants may feel overloaded because GenAI, ML, RAG, and Agentic AI are all covered quickly.</p>
+          </div>
+
+          <div class="card">
+            <h3>15 × 3-Hour Format</h3>
+            <div class="kpi">45 Hrs</div>
+            <p><strong>Best when:</strong> goal is adoption, practice, weekly learning rhythm, and better retention.</p>
+            <p><strong>Risk:</strong> longer calendar duration and needs participant discipline between sessions.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recommendation</h3>
+          <div class="note">
+            Recommend the 15-session format if the client expects engineers to actually start using AI in product work.
+            Recommend the 5-day format if the client needs a fast AI engineering bootcamp.
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Decision Factor</th><th>5 Full Days</th><th>15 Sessions × 3 Hrs</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Speed</td><td>Very high</td><td>Medium</td></tr>
+                <tr><td>Absorption</td><td>Medium</td><td>High</td></tr>
+                <tr><td>Hands-on depth</td><td>Medium</td><td>High</td></tr>
+                <tr><td>Startup team availability</td><td>Harder for busy teams</td><td>Easier to fit with work</td></tr>
+                <tr><td>Best positioning</td><td>Intensive AI Bootcamp</td><td>AI Engineering Enablement Program</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="proposal" class="section">
+        <div class="card">
+          <h3>Client Proposal Summary</h3>
+          <p>
+            This program is designed for startup engineers who want to enter AI from a practical engineering angle.
+            The training does not focus only on theory or only on tools. It connects Generative AI, coding usage,
+            ML basics, RAG architecture, and Agentic AI workflows into one practical path.
+          </p>
+
+          <h4>Suggested Program Title</h4>
+          <p><strong>AI Engineering Bootcamp for Startup Teams: From Generative AI to Agentic Workflows</strong></p>
+
+          <h4>Delivery Options</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Option</th><th>Duration</th><th>Positioning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Option 1</td><td>5 Full Days</td><td>Intensive AI Engineering Bootcamp</td></tr>
+                <tr><td>Option 2</td><td>15 Sessions × 3 Hours</td><td>AI Engineering Enablement Program</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>One-Line Objective</h4>
+          <p>
+            Enable startup engineers to understand AI fundamentals, use AI safely in coding,
+            build GenAI/RAG-powered applications, understand basic ML thinking, and design practical
+            Agentic AI workflows for real business use cases.
+          </p>
+
+          <h4>Final Recommendation</h4>
+          <p>
+            The 15-session format is the better learning model. The 5-day format is better when the client needs
+            fast delivery. Both formats use the same core content, but the 15-session version gives more time for
+            practice, doubt clarification, and capstone maturity.
+          </p>
+        </div>
+
+        <div class="footer">
+          Prepared for AI Engineering Training Proposal | Single-file HTML dashboard
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function showSection(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showSectionById(id) {
+      const btns = Array.from(document.querySelectorAll('.nav-btn'));
+      const match = btns.find(b => b.getAttribute('onclick') && b.getAttribute('onclick').includes("'" + id + "'"));
+      showSection(id, match);
+    }
+
+    function showSubpanel(id, btn) {
+      const parent = btn.closest('.card');
+      parent.querySelectorAll('.subpanel').forEach(p => p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+
+      parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function filterTable(tableId, query) {
+      const table = document.getElementById(tableId);
+      if (!table) return;
+
+      const rows = table.querySelectorAll('tbody tr');
+      const q = query.toLowerCase();
+
+      rows.forEach(row => {
+        const text = row.innerText.toLowerCase();
+        row.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+
+    function checkVisible(sectionId) {
+      const section = document.getElementById(sectionId);
+      section.querySelectorAll('tr').forEach(row => {
+        if (row.style.display !== 'none') {
+          row.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = true);
+        }
+      });
+      section.querySelectorAll('.check-row input[type="checkbox"]').forEach(cb => cb.checked = true);
+    }
+
+    function uncheckSection(sectionId) {
+      const section = document.getElementById(sectionId);
+      section.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+    }
+
+    document.querySelectorAll('tbody tr').forEach(row => {
+      row.addEventListener('click', function(e) {
+        if (e.target.tagName.toLowerCase() === 'input') return;
+        const cb = row.querySelector('input[type="checkbox"]');
+        if (cb) cb.checked = !cb.checked;
+      });
+    });
+  </script>
+</body>
+</html>
